@@ -1,0 +1,82 @@
+/* Shared foundation for every concept. Each concept stylesheet sets these variables
+   and builds its own layout on top. */
+:root{--bg:#fff;--ink:#111;--muted:#555;--accent:#333;--on-accent:#fff;--line:#0002;--radius:12px;--body:system-ui,sans-serif;--display:var(--body);--mbar-h:0px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);overflow-x:clip;padding-bottom:var(--mbar-h)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p,figure,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+[hidden]{display:none!important}
+section[id],[id]{scroll-margin-top:84px}
+:focus-visible{outline:3px solid var(--focus,#5b6cff);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-5rem;z-index:100;background:#fff;color:#000;padding:.8rem 1rem;border-radius:8px}
+.skip:focus{top:1rem}
+.i{flex:none;vertical-align:middle}
+
+/* Concept switcher used while presenting */
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.4rem max(3vw,.75rem);background:#111;color:#eee;font:500 13px/1.3 system-ui,sans-serif}
+.demo-bar span{text-align:center}
+.demo-bar div{display:flex;gap:.4rem}
+.demo-bar div a{display:grid;place-items:center;width:1.9rem;height:1.9rem;border:1px solid #fff5;border-radius:50%;text-decoration:none;font-size:1.25rem;line-height:1}
+
+/* Veg / non-veg marks, as on Indian menus */
+.vmark{display:inline-grid;place-items:center;flex:none;width:14px;height:14px;border:1.5px solid currentColor;border-radius:2px;vertical-align:-2px}
+.vmark::after{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+.vmark-veg{color:#178a3a}
+.vmark-nonveg{color:#9a3412}
+.vmark-nonveg::after{border-radius:0;width:0;height:0;background:none;border:4px solid transparent;border-bottom:7px solid currentColor;border-top:0}
+
+/* Map */
+.map{position:relative;display:grid;grid-template-rows:1fr auto;min-height:320px;background:repeating-linear-gradient(45deg,#0000 0 14px,#0000000a 14px 15px)}
+.map iframe{display:block;width:100%;height:100%;min-height:280px;border:0}
+.map-link{display:inline-flex;align-items:center;gap:.5rem;justify-self:start;min-height:44px;margin-top:.75rem;font-weight:700}
+
+/* Form basics; each concept styles the look */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.form .form-head,.form .form-error,.form .form-submit{grid-column:1/-1}
+.field{display:grid;gap:.35rem;min-width:0}
+.field span{font-weight:600;font-size:.9rem}
+.field input,.field select{width:100%;min-width:0;min-height:48px;padding:.65rem .8rem;border:1px solid var(--line);border-radius:calc(var(--radius) / 2);background:#fff;color:#1a1a1a}
+.form-error{color:#b42318;font-weight:600}
+.form-submit{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;border:0}
+@media(max-width:520px){.form{grid-template-columns:1fr}}
+
+/* Lightbox and enquiry preview */
+.lightbox{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b0b0bf2;color:#fff}
+.lightbox[open]{display:grid;place-items:center}
+.lightbox::backdrop{background:#000c}
+.lightbox figure{display:grid;gap:.75rem;justify-items:center;padding:3.5rem 1rem 1.5rem;max-width:100%}
+.lightbox img{max-width:min(96vw,1200px);max-height:78dvh;width:auto;height:auto;object-fit:contain;border-radius:6px}
+.lightbox figcaption{font:500 .95rem/1.4 system-ui,sans-serif;text-align:center;opacity:.85}
+.lb-close,.lb-prev,.lb-next{position:absolute;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:#ffffff1f;color:#fff}
+.lb-close{top:.75rem;right:.75rem}
+.lb-prev{left:.75rem;top:50%;translate:0 -50%}
+.lb-next{right:.75rem;top:50%;translate:0 -50%}
+.lb-close:hover,.lb-prev:hover,.lb-next:hover{background:#ffffff40}
+@media(max-width:700px){.lb-prev,.lb-next{top:auto;bottom:1rem;translate:none}}
+.sent{width:min(92vw,30rem);border:0;border-radius:16px;padding:1.75rem;background:var(--bg);color:var(--ink)}
+.sent::backdrop{background:#000a}
+.sent .lb-close{background:transparent;color:inherit}
+.sent h2{font:700 1.4rem/1.2 var(--display);margin-right:2.5rem}
+.sent .message{white-space:pre-line;margin:1rem 0 1.25rem;padding:1rem;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.sent-link{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.2rem;border-radius:999px;background:#1f8f4e;color:#fff;font-weight:700;text-decoration:none}
+
+/* Phone quick-contact bar */
+.mbar{display:none}
+@media(max-width:760px){
+  :root{--mbar-h:64px}
+  .mbar{position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(3,1fr);height:var(--mbar-h);padding-bottom:env(safe-area-inset-bottom)}
+  .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.78rem;font-weight:700;text-decoration:none}
+  body.nav-open .mbar{display:none}
+}
+
+/* Horizontal scroll rows */
+.track{display:grid;grid-auto-flow:column;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin}
+.track>*{scroll-snap-align:start}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

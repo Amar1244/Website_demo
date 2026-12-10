@@ -1,0 +1,198 @@
+/* 07 · The Konkan Table — food magazine */
+.c07{--bg:#fbf4e8;--char:#1c1916;--char2:#2a2521;--turmeric:#f0b429;--chilli:#d1432b;--cream:#fbf4e8;--ink:#1c1916;--muted:#5c534b;--line:#1c191626;--radius:0;
+  --body:'Work Sans',system-ui,sans-serif;--display:'Anton',Impact,sans-serif;--focus:#f0b429}
+.c07 h1,.c07 h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+.c07 h1{font-size:clamp(3.6rem,9vw,8.4rem)}
+.c07 h2{font-size:clamp(2.6rem,5.6vw,5rem)}
+.c07 h3{font:700 1.25rem/1.2 var(--body)}
+.c07 .kick{display:inline-flex;align-items:center;gap:.45rem;margin-bottom:.9rem;font-weight:700;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--chilli)}
+.c07 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:50px;padding:.75rem 1.5rem;border:2px solid var(--turmeric);background:var(--turmeric);color:var(--char);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.9rem;text-decoration:none;transition:background .2s,color .2s}
+.c07 .btn:hover{background:transparent;color:var(--turmeric)}
+.c07 .btn-dark{background:var(--char);border-color:var(--char);color:var(--cream)}
+.c07 .btn-dark:hover{background:var(--chilli);border-color:var(--chilli);color:#fff}
+.c07 .txt{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0;border:0;background:none;font-weight:700;text-decoration:underline;text-decoration-color:var(--chilli);text-decoration-thickness:2px;text-underline-offset:.3em}
+.c07 .actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.c07 .sec{padding:clamp(3.5rem,8vw,7rem) clamp(1.1rem,5vw,5rem)}
+.c07 .food-head{display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem 4rem;align-items:end;margin-bottom:clamp(2rem,4vw,3.5rem);padding-bottom:1.5rem;border-bottom:2px solid currentColor}
+.c07 .food-head>p{opacity:.85;font-size:1.05rem}
+
+/* Header */
+.c07 .hdr{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem clamp(1.1rem,5vw,5rem);background:var(--char);color:var(--cream);border-bottom:3px solid var(--turmeric)}
+.c07 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:700 1.15rem var(--body);text-transform:uppercase;letter-spacing:.06em}
+.c07 .brand small{font-weight:500;opacity:.6;letter-spacing:.12em;font-size:.75rem}
+.c07 .logo{display:grid;place-items:center;width:44px;height:44px;background:var(--turmeric);color:var(--char);font:400 1.3rem var(--display)}
+.c07 .nav{display:flex;align-items:center;gap:1.6rem;font-weight:600;font-size:.92rem;text-transform:uppercase;letter-spacing:.08em}
+.c07 .nav a{text-decoration:none}
+.c07 .nav a:hover{color:var(--turmeric)}
+.c07 .nav .nav-cta{padding:.6rem 1rem;background:var(--chilli);color:#fff}
+.c07 .nav .nav-cta:hover{background:var(--turmeric);color:var(--char)}
+.c07 .nav-toggle{display:none}
+
+/* Hero */
+.c07 .hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(88svh,780px);background:var(--char);color:var(--cream)}
+.c07 .hero-copy{display:grid;align-content:center;gap:1.4rem;justify-items:start;padding:clamp(2.5rem,6vw,5rem) clamp(1.1rem,5vw,5rem)}
+.c07 h1{color:var(--turmeric)}
+.c07 h1 span{display:block;color:var(--cream)}
+.c07 .hero-copy>p:not(.kick){max-width:30rem;font-size:clamp(1.05rem,1.6vw,1.2rem);opacity:.85}
+.c07 .hero .kick{color:var(--turmeric)}
+.c07 .hero-plate{position:relative;overflow:hidden}
+.c07 .hero-plate img{width:100%;height:100%;object-fit:cover}
+.c07 .hero-plate figcaption{position:absolute;left:1.25rem;bottom:1.25rem;padding:.5rem .9rem;background:var(--chilli);color:#fff;font-weight:600;font-size:.9rem}
+.c07 .ticker{overflow:hidden;background:var(--turmeric);color:var(--char);border-block:3px solid var(--char)}
+.c07 .ticker-in{display:flex;gap:2.2rem;width:max-content;padding:.85rem 0;font:400 1.5rem var(--display);text-transform:uppercase;animation:c07-roll 60s linear infinite}
+.c07 .ticker span::after{content:"✦";margin-left:2.2rem;color:var(--chilli)}
+@keyframes c07-roll{to{transform:translateX(-50%)}}
+
+/* Menu board */
+.c07 .food{background:var(--char2);color:var(--cream)}
+.c07 .food .kick{color:var(--turmeric)}
+.c07 .board-switch{display:flex;gap:0;margin-bottom:2.5rem;border:2px solid var(--turmeric);width:max-content;max-width:100%}
+.c07 .board-switch [role=tab]{display:inline-flex;align-items:center;gap:.6rem;min-height:56px;padding:.5rem 1.6rem;border:0;background:transparent;color:var(--cream);font:400 1.5rem var(--display);text-transform:uppercase;letter-spacing:.04em}
+.c07 .board-switch [aria-selected=true]{background:var(--turmeric);color:var(--char)}
+.c07 .board-switch .vmark{background:#fff;border-radius:2px}
+.c07 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem)}
+.c07 .board-col h3{display:flex;align-items:baseline;gap:.7rem;padding-bottom:.8rem;margin-bottom:.4rem;border-bottom:2px solid var(--turmeric);font:400 1.9rem/1 var(--display);text-transform:uppercase;color:var(--turmeric)}
+.c07 .board-col h3 span{font-size:1rem;color:var(--chilli)}
+.c07 .board-col li{display:flex;align-items:center;gap:.6rem;padding:.6rem 0;border-bottom:1px solid #ffffff14}
+.c07 .no{font:600 .8rem var(--body);color:#fff6;min-width:1.4rem}
+.c07 .dish{font-weight:500;font-size:1.02rem}
+.c07 .dots{flex:1;min-width:1rem;border-bottom:2px dotted #ffffff2e;transform:translateY(-4px)}
+.c07 .board-col .vmark{background:#fff;border-radius:2px}
+.c07 .board-note{display:flex;align-items:center;gap:.5rem;margin-top:2rem;opacity:.75}
+
+/* Grill */
+.c07 .grill{display:grid;grid-template-columns:1fr 1fr;background:var(--chilli);color:#fff}
+.c07 .grill-photo a{display:block;height:100%;min-height:360px;overflow:hidden}
+.c07 .grill-photo img{width:100%;height:100%;object-fit:cover}
+.c07 .grill-copy{display:grid;align-content:center;justify-items:start;gap:1.2rem;padding:clamp(2.5rem,6vw,5rem)}
+.c07 .grill .kick{color:var(--turmeric)}
+.c07 .grill-copy>p:not(.kick){max-width:28rem;font-size:1.08rem;opacity:.92}
+
+/* Farm pantry */
+.c07 .farm{background:var(--cream)}
+.c07 .farm-head{display:grid;grid-template-columns:auto 1fr;gap:.5rem 3rem;align-items:end;margin-bottom:2rem}
+.c07 .farm-head .kick,.c07 .farm-head h2{grid-column:1}
+.c07 .farm-head p:not(.kick){grid-column:2;grid-row:1/3;max-width:34rem;color:var(--muted);font-size:1.05rem}
+.c07 .pantry{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.6rem}
+.c07 .pantry li{position:relative}
+.c07 .pantry a{display:block;aspect-ratio:3/4;overflow:hidden}
+.c07 .pantry img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1)}
+.c07 .pantry span{position:absolute;left:0;bottom:0;padding:.3rem .6rem;background:var(--char);color:var(--turmeric);font:400 1.15rem var(--display);text-transform:uppercase}
+
+/* Stays as recipe cards */
+.c07 .stays{background:#efe4d1}
+.c07 .food-head.light{border-color:var(--char)}
+.c07 .recipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}
+.c07 .recipe{display:flex;flex-direction:column;gap:.9rem;padding:1.4rem;background:var(--cream);border:2px solid var(--char);box-shadow:8px 8px 0 var(--char)}
+.c07 .recipe-top{display:flex;gap:1rem;align-items:center;padding-bottom:.9rem;border-bottom:2px dashed var(--char)}
+.c07 .recipe-top .kick{margin:0 0 .2rem;font-size:.72rem;letter-spacing:.14em}
+.c07 .recipe-top h3{font:400 1.9rem/1 var(--display);text-transform:uppercase}
+.c07 .big{font:400 3.6rem/1 var(--display);color:var(--turmeric);-webkit-text-stroke:2px var(--char)}
+.c07 .recipe-photo{display:block;aspect-ratio:16/10;overflow:hidden}
+.c07 .recipe-photo img{width:100%;height:100%;object-fit:cover}
+.c07 .serves{padding:.55rem .8rem;background:var(--turmeric);font-weight:600}
+.c07 .serves strong{text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;margin-right:.4rem}
+.c07 .recipe>p:not(.serves){color:var(--muted)}
+.c07 .recipe h4{font:700 .8rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--chilli)}
+.c07 .recipe ul{display:grid;gap:.3rem;padding-left:1.1rem;list-style:square}
+.c07 .recipe li::marker{color:var(--chilli)}
+.c07 .recipe-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:auto;padding-top:.5rem}
+
+/* Sides */
+.c07 .sides{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(2rem,5vw,5rem);background:var(--cream)}
+.c07 .sides>div>p:not(.kick){margin-top:1rem;color:var(--muted);font-size:1.05rem}
+.c07 .side-lists{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem}
+.c07 .side-lists h3{font:400 1.8rem var(--display);text-transform:uppercase;padding-bottom:.5rem;border-bottom:3px solid var(--turmeric)}
+.c07 .side-lists li{display:flex;gap:.7rem;align-items:flex-start;padding:.65rem 0;border-bottom:1px solid var(--line);font-weight:500}
+.c07 .side-lists li svg{color:var(--chilli);margin-top:1px}
+.c07 .side-lists small{display:inline-block;padding:0 .35rem;margin-left:.2rem;background:var(--turmeric);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.c07 .group-box{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;padding:1.2rem;background:var(--char);color:var(--cream)}
+.c07 .group-box svg{color:var(--turmeric)}
+.c07 .group-box strong{display:block;color:var(--turmeric);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem}
+
+/* Contact sheet gallery */
+.c07 .gallery{background:var(--char);color:var(--cream)}
+.c07 .gallery .kick{color:var(--turmeric)}
+.c07 .roll-switch{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-bottom:2rem}
+.c07 .roll-switch [role=tab]{min-height:48px;padding:.3rem 0;border:0;border-bottom:3px solid transparent;background:none;color:#fff9;font:400 1.35rem var(--display);text-transform:uppercase}
+.c07 .roll-switch small{font:600 .8rem var(--body);color:var(--chilli)}
+.c07 .roll-switch [aria-selected=true]{color:var(--turmeric);border-color:var(--turmeric)}
+.c07 .sheet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;padding:.75rem;background:#000;border:1px solid #ffffff22}
+.c07 .sheet a{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;border:2px solid #000;outline:1px solid #ffffff26}
+.c07 .sheet img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05);transition:filter .3s,transform .4s}
+.c07 .sheet a:hover img{filter:none;transform:scale(1.05)}
+.c07 .fr{position:absolute;left:.3rem;top:.25rem;font:700 .7rem/1 ui-monospace,monospace;color:var(--turmeric);text-shadow:0 1px 2px #000}
+
+/* FAQ + visit */
+.c07 .faq{background:var(--cream)}
+.c07 .qa-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 2.5rem}
+.c07 .qa h3{font:400 1.55rem/1.05 var(--display);text-transform:uppercase;margin-bottom:.6rem;padding-top:.8rem;border-top:3px solid var(--chilli)}
+.c07 .qa p{color:var(--muted)}
+.c07 .visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);background:var(--char);color:var(--cream)}
+.c07 .visit .kick{color:var(--turmeric)}
+.c07 .route{display:grid;gap:1rem;margin:1.75rem 0}
+.c07 .route li{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
+.c07 .route>li>svg{box-sizing:content-box;padding:10px;background:var(--turmeric);color:var(--char)}
+.c07 .route strong{text-transform:uppercase;letter-spacing:.06em}
+.c07 .route p{opacity:.75}
+.c07 .contact{display:grid;gap:.7rem;padding-top:1.5rem;border-top:1px solid #ffffff2a}
+.c07 .contact li{display:flex;gap:.75rem;align-items:flex-start}
+.c07 .contact svg{color:var(--turmeric);margin-top:3px}
+.c07 .map{min-height:440px;border:3px solid var(--turmeric);background-color:#2a2521}
+.c07 .map-link{margin:0 0 .25rem .75rem;color:var(--turmeric)}
+
+/* Enquiry */
+.c07 .enquire{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,4rem);align-items:center;background:var(--turmeric);color:var(--char)}
+.c07 .enquire .kick{color:var(--chilli)}
+.c07 .enquire>div>p:not(.kick){margin-top:1.2rem;font-size:1.08rem;max-width:28rem}
+.c07 .form{padding:clamp(1.4rem,4vw,2.5rem);background:var(--char);color:var(--cream)}
+.c07 .form-head h3{font:400 2.2rem var(--display);text-transform:uppercase;color:var(--turmeric)}
+.c07 .form-head p{opacity:.75}
+.c07 .field span{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem}
+.c07 .field input,.c07 .field select{border-radius:0;border:0;background:var(--cream)}
+.c07 .form-error{color:#ff9a85}
+.c07 .form-submit{background:var(--chilli);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.c07 .form-submit:hover{background:var(--turmeric);color:var(--char)}
+
+/* Footer */
+.c07 .ftr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem;padding:2.5rem clamp(1.1rem,5vw,5rem);background:var(--char);color:var(--cream);border-top:3px solid var(--turmeric)}
+.c07 .ftr nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;text-transform:uppercase;letter-spacing:.08em;font-size:.88rem;font-weight:600}
+.c07 .ftr nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.c07 .ftr>p:last-child{opacity:.6;font-size:.9rem}
+.c07 .mbar{background:var(--char);color:var(--cream);border-top:3px solid var(--turmeric)}
+.c07 .mbar a:last-child{background:var(--turmeric);color:var(--char)}
+
+@media(max-width:1020px){
+  .c07 .board,.c07 .recipes,.c07 .qa-grid{grid-template-columns:1fr 1fr}
+  .c07 .pantry{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .c07 .sides{grid-template-columns:1fr}
+  .c07 .sheet{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .c07 .nav-toggle{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.45rem .9rem;border:2px solid var(--turmeric);background:transparent;color:var(--turmeric);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;position:relative;z-index:31}
+  .c07 .nav-toggle .close-i,.c07.nav-open .nav-toggle .open-i{display:none}
+  .c07.nav-open .nav-toggle .close-i{display:block}
+  .c07.nav-open .nav-toggle{border-color:var(--char);color:var(--char)}
+  .c07 .nav{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;justify-content:center;align-items:flex-start;gap:.3rem;padding:5rem 1.5rem 2rem;background:var(--turmeric);color:var(--char)}
+  .c07.nav-open .nav{display:flex}
+  .c07.nav-open{overflow:hidden}
+  .c07 .nav a{font:400 2.6rem/1.15 var(--display);letter-spacing:0}
+  .c07 .nav .nav-cta{margin-top:1rem;font:700 1rem var(--body);letter-spacing:.1em;padding:.9rem 1.2rem}
+  .c07 .hero{grid-template-columns:1fr;min-height:0}
+  .c07 .hero-plate{aspect-ratio:4/3;order:-1}
+  .c07 .ticker-in{font-size:1.15rem}
+  .c07 .food-head,.c07 .farm-head{grid-template-columns:1fr}
+  .c07 .farm-head p:not(.kick){grid-column:1;grid-row:auto}
+  .c07 .board-switch{width:100%}
+  .c07 .board-switch [role=tab]{flex:1;justify-content:center;padding:.5rem .4rem;font-size:1.15rem}
+  .c07 .board,.c07 .recipes,.c07 .qa-grid,.c07 .grill,.c07 .side-lists,.c07 .visit,.c07 .enquire{grid-template-columns:1fr}
+  .c07 .grill-photo a{min-height:0;aspect-ratio:4/3}
+  .c07 .pantry{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .c07 .recipe{box-shadow:5px 5px 0 var(--char)}
+  .c07 .roll-switch{flex-wrap:nowrap;overflow-x:auto;margin-right:-1.1rem;padding-right:1.1rem;scrollbar-width:none}
+  .c07 .roll-switch [role=tab]{white-space:nowrap}
+  .c07 .sheet{grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;padding:.4rem}
+  .c07 .map{min-height:300px}
+}
+.c07 .hero .btn-dark{border-color:var(--cream)}
+.c07 .hero .btn-dark:hover{border-color:var(--chilli)}

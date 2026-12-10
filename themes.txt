@@ -1,0 +1,20 @@
+Coconut Grove|#f5efe3 #1e3b2f #a9b79c #b8925a|Make time for the green.|A quiet Alibag homestay with bungalows, cottage rooms and home-cooked meals.|1,2|Stays,Food,Enquire
+Alibag Coast|#f5ecdc #0c4a57 #5fc9bf #f0603f|Your Alibag weekend starts here.|Find your bungalow, see the rooms and plan the drive from Mandwa.|2,1|Stays,Location,Enquire
+Konkan Courtyard|#faf3e6 #5a2416 #e3a72f #b4532a|A little closer to home.|Unhurried afternoons, open-air seating and meals made to feel like home.|2,4|Food,Stays,Enquire
+Aarambh Poolside|#f7f8f4 #163340 #8bd5cf #163340|A pool of your own.|Explore Aarambh, a five-bedroom bungalow with a private pool and garden.|1,3|Aarambh,Stays,Enquire
+Slow Weekend|#ede3d2 #292d26 #c4cbaa #48543a|Go slow in Alibag.|Spend the weekend between the garden, your bungalow and the dining table.|2,5|Food,Stays,Location,Enquire
+Family Weekend|#fffaf0 #16285f #ffc93c #2449b8|Room for everyone.|Bungalows, cottage rooms and outdoor games for a family weekend in Alibag.|3,2|Activities,Stays,Food,Enquire
+The Konkan Table|#fbf4e8 #1c1916 #f0b429 #d1432b|Come hungry. Stay awhile.|Home-cooked vegetarian meals, seafood and an Alibag stay to make a weekend of it.|4,5|Food,Stays,Enquire
+Village 9 Afterglow|#0e1424 #f6f1e7 #e9c46a #ff8a3d|Stay for the slower evenings.|Gather for dinner and ask about a barbecue for your group.|1,5|Food,Stays,Enquire
+The Alibag Journal|#f2eee4 #141414 #5d5a54 #c8321e|Postcards from Village 9.|A look inside the bungalows, cottage rooms and kitchen.|2,3,4|Gallery,Stays,Food,Enquire
+Stay Together|#f4f7fa #263d55 #efb4a4 #263d55|Get everyone together.|Compare stays and send the group’s dates, headcount and meal preferences in one enquiry.|2,1|Compare,Enquire,Food,Location
+Mango & Turquoise|#fffdf6 #0e3b43 #ffb627 #12a4a0|A brighter kind of getaway.|Spend a sunny weekend with bungalow stays, pool time and home cooking.|1,2|Stays,Activities,Enquire
+Coral Weekend|#fff4ed #21324a #ff9c8c #21324a|Hello, long weekend.|Choose your Alibag bungalow or cottage room and make it your own for the weekend.|2,3|Stays,Gallery,Enquire
+Lime & Sky|#eaf8ff #234537 #c8ed54 #234537|Get outside together.|Explore the stays, make time for a game of cricket and sit down for a home-cooked meal.|2,3|Activities,Food,Stays,Enquire
+Konkan Postcard|#f7efdc #1b2a5e #8fb8de #d23b33|Wish you were here.|A weekend of poolside afternoons, home-cooked food and room to get together.|1,4,3|Gallery,Location,Stays,Enquire
+Kokum & Mint|#fff7fb #3a1140 #ff8fc0 #a4164d|Good food. Great company.|Pick your stay and tell us what you’d like on the table.|5,2|Food,Enquire,Stays
+Aqua Splash|#e8fbff #102e4c #43e1ee #2044ad|Dive into the weekend.|Find a private-pool bungalow or a stay with shared swimming access.|1,2|Compare,Stays,Enquire
+Papaya & Lavender|#f4edff #342448 #ffb37c #673fa0|Find your kind of stay.|Two bungalows and a set of cottage rooms, each with a different way to spend the weekend.|3,1|Stays,Gallery,Enquire
+Sunflower & Blue|#fff8ce #142d4d #ffd93f #164787|Bring the whole group.|Plan a family weekend or group getaway with space for games and meals together.|2,3|Enquire,Activities,Stays
+Guava & Jade|#fff0f5 #164436 #ffadc4 #164436|A weekend in full colour.|Make yourself at home at Aatithya, Aarambh or the Deluxe Rooms.|2,4|Stays,Food,Gallery,Enquire
+Monsoon Bright|#f2ffe9 #252443 #baf08f #5730af|Alibag looks good in green.|Explore Village 9’s rooms and outdoor spaces, then plan a weekend of your own.|2,1|Gallery,Activities,Stays,Enquire
