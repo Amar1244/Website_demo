@@ -108,3 +108,6 @@ section[id],[id]{scroll-margin-top:84px}
 .sw-all:hover{background:#fff}
 @media(prefers-reduced-motion:reduce){.sw-panel{animation:none}.switcher>summary{transition:none}}
 @media(max-width:760px){.switcher>summary{padding:.9rem .45rem;font-size:11px}}
+
+/* Inside the /concepts/ viewer the page's own demo bar and switcher are hidden: the viewer's bar does their job. */
+.in-frame .demo-bar,.in-frame .switcher{display:none!important}

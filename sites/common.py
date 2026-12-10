@@ -253,6 +253,7 @@ def document(title, number, fonts, body):
 <meta name="description" content="Village 9 Alibag: a farm homestay in Satirje with a private-pool bungalow, a three-bedroom bungalow, cottage rooms and home-cooked Konkan food.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{fonts}&display=swap">
+<script>if (window.self !== window.top) document.documentElement.classList.add("in-frame");</script>
 <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/c{number:02}.css">
 <script src="js/concept.js" defer></script></head>
 <body class="c{number:02}">{body}{sprite()}</body></html>"""

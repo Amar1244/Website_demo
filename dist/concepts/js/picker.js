@@ -1,55 +1,54 @@
-// Slider on /concepts/: one design at a time, with Previous / Next, dots, arrow keys and swipe.
-for (const slider of document.querySelectorAll('[data-slider]')) {
-  const track = slider.querySelector('.slides');
-  const slides = Array.from(track.children);
-  const dots = Array.from(slider.querySelectorAll('[data-go]'));
-  const status = slider.querySelector('.s-status');
+// Viewer on /concepts/: Previous / Next swap the website shown in the frame below the bar.
+const viewer = document.querySelector('[data-viewer]');
+if (viewer) {
+  const designs = Array.from(viewer.querySelectorAll('[data-design]')).map((button) => button.dataset);
+  const frame = viewer.querySelector('[data-view]');
+  const dots = Array.from(viewer.querySelectorAll('[data-go]'));
+  const listButtons = Array.from(viewer.querySelectorAll('[data-design]'));
+  const all = viewer.querySelector('[data-all]');
+  const total = designs.length;
+  const text = (selector, value) => { viewer.querySelector(selector).textContent = value; };
   let current = 0;
 
-  function show(index, announce = true) {
-    current = (index + slides.length) % slides.length;   // wraps: after the last design comes the first
-    track.style.transform = `translateX(${-current * 100}%)`;
-    slides.forEach((slide, i) => {
-      const on = i === current;
-      slide.inert = !on;                                   // hidden slides can't be tabbed into
-      slide.setAttribute('aria-hidden', String(!on));
-      // Load the screenshots of this slide and its neighbours before they slide in.
-      if (Math.abs(i - current) <= 1 || Math.abs(i - current) === slides.length - 1) {
-        slide.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
-      }
-    });
+  // "#03-konkan-courtyard" in the address keeps the chosen design on refresh and when the link is shared.
+  const slug = (design) => design.file.replace(/\.html$/, '');
+  const fromHash = designs.findIndex((design) => '#' + slug(design) === location.hash);
+
+  function show(index, { load = true, announce = true } = {}) {
+    current = (index + total) % total;   // wraps: after the last design comes the first
+    const design = designs[current];
+    if (load) {
+      // replace() swaps the page without adding a Back-button step for every design viewed.
+      try { frame.contentWindow.location.replace(design.file); } catch { frame.src = design.file; }
+    }
+    frame.title = 'Website design: ' + design.name;
+    viewer.querySelector('[data-num]').firstChild.textContent = String(current + 1).padStart(2, '0');
+    text('[data-now-name]', design.name);
+    text('[data-now-colours]', design.colours);
+    text('[data-now-idea]', design.idea);
+    viewer.querySelector('[data-open]').href = design.file;
     dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
-    if (announce) status.textContent = slides[current].getAttribute('aria-label');
+    listButtons.forEach((button, i) => button.setAttribute('aria-current', String(i === current)));
+    document.title = `${design.name} · Village 9 Alibag design concepts`;
+    history.replaceState(null, '', '#' + slug(design));
+    if (announce) text('[data-status]', `Design ${current + 1} of ${total}: ${design.name}`);
   }
 
-  slider.classList.add('ready');
-  slider.querySelector('[data-prev]').addEventListener('click', () => show(current - 1));
-  slider.querySelector('[data-next]').addEventListener('click', () => show(current + 1));
+  viewer.querySelector('[data-prev]').addEventListener('click', () => show(current - 1));
+  viewer.querySelector('[data-next]').addEventListener('click', () => show(current + 1));
   dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+  listButtons.forEach((button, i) => button.addEventListener('click', () => { all.open = false; show(i); }));
 
-  slider.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowRight') { show(current + 1); event.preventDefault(); }
-    if (event.key === 'ArrowLeft') { show(current - 1); event.preventDefault(); }
+  // Arrow keys work while the bar has focus (keys pressed inside the website stay with the website).
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && all.open) { all.open = false; all.querySelector('summary').focus(); return; }
+    if (event.target.closest('input, select, textarea')) return;
+    if (event.key === 'ArrowRight') show(current + 1);
+    if (event.key === 'ArrowLeft') show(current - 1);
   });
+  document.addEventListener('click', (event) => { if (all.open && !all.contains(event.target)) all.open = false; });
 
-  // Swipe on phones: a horizontal drag of more than 50px changes the slide.
-  let startX = null, startY = null;
-  track.addEventListener('pointerdown', (event) => { startX = event.clientX; startY = event.clientY; delete track.dataset.swiped; });
-  track.addEventListener('pointerup', (event) => {
-    if (startX === null) return;
-    const dx = event.clientX - startX, dy = event.clientY - startY;
-    startX = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
-  });
-  // Screenshots and links are draggable by default; a native drag would swallow the pointerup.
-  track.addEventListener('dragstart', (event) => event.preventDefault());
-  // A swipe should not also open the website underneath the finger.
-  track.addEventListener('click', (event) => { if (track.dataset.swiped) { event.preventDefault(); delete track.dataset.swiped; } }, true);
-  track.addEventListener('pointermove', (event) => { if (startX !== null && Math.abs(event.clientX - startX) > 10) track.dataset.swiped = '1'; });
-
-  show(0, false);
-  // After the page has loaded, fetch the remaining screenshots quietly so any slide shows at once.
-  window.addEventListener('load', () => setTimeout(() => {
-    slider.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
-  }, 1200));
+  // The frame already loads the first design; only load another one if the address asks for it.
+  if (fromHash > 0) frame.src = designs[fromHash].file;
+  show(fromHash > 0 ? fromHash : 0, { load: false, announce: false });
 }
