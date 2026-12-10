@@ -184,3 +184,17 @@ if (form) {
     dialog.showModal();
   });
 }
+
+// ---- Design switcher: close on Escape, on a click outside the panel, or after picking a design.
+for (const switcher of document.querySelectorAll('[data-switcher]')) {
+  const summary = switcher.querySelector('summary');
+  const panel = switcher.querySelector('.sw-panel');
+  const close = () => { switcher.open = false; };
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && switcher.open) { close(); summary.focus(); }
+  });
+  document.addEventListener('click', (event) => {
+    if (switcher.open && !panel.contains(event.target) && !summary.contains(event.target)) close();
+  });
+  panel.addEventListener('click', (event) => { if (event.target.closest('a')) close(); });
+}

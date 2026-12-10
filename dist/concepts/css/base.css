@@ -80,3 +80,31 @@ section[id],[id]{scroll-margin-top:84px}
 .track>*{scroll-snap-align:start}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Design switcher: fixed tab on the right edge, opens a panel listing every design */
+.switcher{font:500 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f1ea}
+.switcher>summary{position:fixed;right:0;top:50%;z-index:71;display:flex;align-items:center;padding:1.1rem .6rem;border-radius:10px 0 0 10px;background:#111;color:#fff;cursor:pointer;list-style:none;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 6px 24px #0006;transition:right .3s}
+.switcher>summary::-webkit-details-marker{display:none}
+.switcher>summary:hover{background:#2a2a2a}
+.switcher>summary:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.switcher .sw-close,.switcher[open] .sw-open{display:none}
+.switcher[open] .sw-close{display:inline}
+.switcher[open]::before{content:"";position:fixed;inset:0;z-index:69;background:#0008}
+.switcher[open]>summary{right:min(380px,88vw);border-radius:10px 0 0 10px}
+.sw-panel{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(380px,88vw);overflow-y:auto;overscroll-behavior:contain;padding:1.3rem 1rem 1.5rem;background:#111;box-shadow:-20px 0 50px #0007;animation:sw-in .28s ease-out}
+@keyframes sw-in{from{transform:translateX(100%)}to{transform:none}}
+.sw-head{margin:0 .3rem 1rem;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bdb6a8}
+.sw-panel ol{display:grid;gap:.35rem;margin:0;padding:0;list-style:none}
+.sw-panel li a{display:flex;align-items:center;gap:.85rem;padding:.5rem;border-radius:12px;color:#f4f1ea;text-decoration:none;border:1px solid transparent}
+.sw-panel li a:hover{background:#ffffff14}
+.sw-panel li a[aria-current=page]{background:#ffffff1f;border-color:#f0b429}
+.sw-thumb{flex:none;width:64px;height:52px;border-radius:8px;object-fit:cover}
+.sw-panel li span{display:grid;min-width:0}
+.sw-panel small{font-size:11px;color:#bdb6a8;letter-spacing:.08em}
+.sw-panel strong{font-size:15px;font-weight:700;color:#fff}
+.sw-panel em{font-style:normal;font-size:12px;color:#bdb6a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw-panel li a[aria-current=page] small::after{content:" · You are here";color:#f0b429}
+.sw-all{display:block;margin:1rem .3rem 0;padding:.85rem 1rem;border-radius:999px;background:#f4f1ea;color:#111;font-weight:700;text-align:center;text-decoration:none}
+.sw-all:hover{background:#fff}
+@media(prefers-reduced-motion:reduce){.sw-panel{animation:none}.switcher>summary{transition:none}}
+@media(max-width:760px){.switcher>summary{padding:.9rem .45rem;font-size:11px}}

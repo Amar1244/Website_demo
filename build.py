@@ -16,16 +16,11 @@ def slug(number, name):
     return f"{number:02}-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
-concepts = []
-for position, number in enumerate(KEEP, 1):
-    name = themes[number - 1][0]
-    next_number = KEEP[position % len(KEEP)]
-    previous = KEEP[position - 2]
-    file_name = f"{slug(number, name)}.html"
+concepts = [(position, number, themes[number - 1][0], f"{slug(number, themes[number - 1][0])}.html")
+            for position, number in enumerate(KEEP, 1)]
+for _, number, _, file_name in concepts:
     # Each concept page has its own template in sites/c<number>.py (see sites/pages.py).
-    write_page(number, position, len(KEEP), name, f"{slug(previous, themes[previous - 1][0])}.html",
-               f"{slug(next_number, themes[next_number - 1][0])}.html", dist / "concepts" / file_name)
-    concepts.append((position, number, name, file_name))
+    write_page(number, concepts, dist / "concepts" / file_name)
 
 (dist / "concepts" / "index.html").write_text(picker_page(concepts))
 # Old link to the picker; now forwards to /concepts/.
