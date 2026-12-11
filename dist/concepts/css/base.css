@@ -132,3 +132,15 @@ section[id],[id]{scroll-margin-top:84px}
   main>:first-child>:nth-child(5),main>:first-child>:has(h1)>:nth-child(5){animation-delay:.58s}
   main>:first-child>:nth-child(n+6),main>:first-child>:has(h1)>:nth-child(n+6){animation-delay:.7s}
 }
+
+/* Typing headline (concept.js splits the hero h1 into letters) */
+@keyframes v9-type{0%{opacity:0}.1%,100%{opacity:1;box-shadow:.06em 0 0 currentColor}}
+@keyframes v9-type-last{0%{opacity:0}.1%,20%,45%,70%{opacity:1;box-shadow:.06em 0 0 currentColor}21%,44%,71%,100%{opacity:1;box-shadow:none}}
+@media (prefers-reduced-motion:no-preference){
+  h1.v9-typing{animation:none!important}
+  /* our letter spans must not pick up site rules like `.c07 h1 span{display:block}` */
+  h1.v9-typing .v9-word,h1.v9-typing .v9-ch{display:inline;background:none;color:inherit;transform:none}
+  .v9-word{white-space:nowrap}
+  .v9-ch{animation:v9-type 55ms linear backwards}
+  .v9-ch.v9-last{animation:v9-type-last 1.8s linear backwards}
+}

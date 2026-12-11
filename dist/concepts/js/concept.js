@@ -198,3 +198,42 @@ for (const switcher of document.querySelectorAll('[data-switcher]')) {
   });
   panel.addEventListener('click', (event) => { if (event.target.closest('a')) close(); });
 }
+
+// ---- Typing headline: the first h1 on the page types itself in, one letter at a time.
+// Every letter is already in place (only hidden), so the layout never jumps while typing.
+const typedHeading = document.querySelector('main > :first-child h1');
+if (typedHeading && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const START = 350; // ms, lets the header slide in first
+  const STEP = 55;   // ms per letter
+  const words = [];
+  const walker = document.createTreeWalker(typedHeading, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) words.push(walker.currentNode.textContent);
+  typedHeading.setAttribute('aria-label', words.join(' ').replace(/\s+/g, ' ').trim()); // spoken once, not letter by letter
+  const letters = [];
+  const split = (node) => {
+    for (const child of [...node.childNodes]) {
+      if (child.nodeType === Node.ELEMENT_NODE) { split(child); continue; }
+      if (child.nodeType !== Node.TEXT_NODE || !child.textContent.trim()) continue;
+      const pieces = document.createDocumentFragment();
+      for (const part of child.textContent.split(/(\s+)/)) {
+        if (!part) continue;
+        if (!part.trim()) { pieces.append(part); continue; }
+        const word = document.createElement('span');
+        word.className = 'v9-word';
+        for (const letter of part) {
+          const span = document.createElement('span');
+          span.className = 'v9-ch';
+          span.textContent = letter;
+          word.append(span);
+          letters.push(span);
+        }
+        pieces.append(word);
+      }
+      child.replaceWith(pieces);
+    }
+  };
+  split(typedHeading);
+  letters.forEach((span, i) => { span.style.animationDelay = `${START + i * STEP}ms`; });
+  letters.at(-1)?.classList.add('v9-last');
+  typedHeading.classList.add('v9-typing');
+}
