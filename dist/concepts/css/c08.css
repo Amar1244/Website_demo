@@ -191,6 +191,8 @@
   .c08 .nav{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;justify-content:center;align-items:center;gap:.4rem;padding:5rem 1.5rem 2rem;background:radial-gradient(ellipse at 50% 110%,#ff8a3d55,transparent 60%),#0a0f1d;color:var(--ivory)}
   .c08.nav-open .nav{display:flex}
   .c08.nav-open{overflow:hidden}
+  /* backdrop-filter makes the header the box for position:fixed children, which trapped the menu inside it */
+  .c08.nav-open .hdr{backdrop-filter:none;-webkit-backdrop-filter:none}
   .c08 .nav a,.c08 .nav a:nth-child(3),.c08 .nav a:nth-child(4){margin:0;font:400 2.4rem/1.2 var(--display)}
   .c08 .nav .nav-cta{margin-top:1.2rem;font:600 1rem var(--body)}
   .c08 .windows{grid-template-columns:1fr 1fr;gap:.6rem}
