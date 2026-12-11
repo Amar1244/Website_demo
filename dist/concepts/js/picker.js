@@ -11,8 +11,9 @@ if (viewer) {
 
   // "#konkan-courtyard" in the address keeps the chosen design on refresh and when the link is shared.
   const slug = (design) => design.slug;
-  // Links shared before the rename still work: "#03-konkan-courtyard" (old number) and "#index" (main website).
-  const wanted = location.hash.slice(1).replace(/^\d\d-/, '').replace(/^index$/, 'main-website');
+  // Links shared before the renames still work: "#03-konkan-courtyard" (old number), and "#index" or
+  // "#main-website" (earlier names of the full website preview).
+  const wanted = location.hash.slice(1).replace(/^\d\d-/, '').replace(/^(index|main-website)$/, 'full-website-preview');
   const fromHash = designs.findIndex((design) => slug(design) === wanted);
 
   function show(index, { load = true, announce = true } = {}) {
