@@ -201,8 +201,12 @@ for (const switcher of document.querySelectorAll('[data-switcher]')) {
 
 // ---- Typing headline: the first h1 on the page types itself in, one letter at a time.
 // Every letter is already in place (only hidden), so the layout never jumps while typing.
+// Themes listed here skip the typing and keep the plain fade-in (06: the highlight bar shows before
+// the word is typed; 14: the heading is a big photo-filled logo, not a sentence).
+const NO_TYPING = ['c06', 'c14'];
 const typedHeading = document.querySelector('main > :first-child h1');
-if (typedHeading && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+if (typedHeading && !NO_TYPING.some((theme) => document.body.classList.contains(theme))
+    && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const START = 350; // ms, lets the header slide in first
   const STEP = 55;   // ms per letter
   const words = [];
