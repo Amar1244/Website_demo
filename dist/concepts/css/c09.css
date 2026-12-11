@@ -210,15 +210,47 @@
   .c09 .listing:hover{box-shadow:0 18px 36px -26px #0006}
 }
 
-/* First screen fits any desktop height: masthead, cover story and its photo */
+/* First screen fits any desktop height: the header gets fixed heights, the front page fills what is left */
 @media (min-width:1021px){
-  .c09 .masthead{font-size:clamp(2.6rem,min(9vw,11svh),7.2rem);padding:clamp(.6rem,2svh,1.4rem) 0 clamp(.4rem,1.5svh,1rem)}
-  .c09 .masthead small{margin-top:clamp(.2rem,1svh,.7rem)}
-  .c09 .front{padding-top:clamp(1rem,3svh,2.5rem)}
-  .c09 .lead h1{font-size:clamp(2.2rem,min(5.6vw,8svh),5.4rem)}
-  .c09 .deck{margin:clamp(.4rem,1.5svh,1rem) 0 clamp(.6rem,2svh,1.4rem)}
-  .c09 .lead figure a{aspect-ratio:auto;height:clamp(150px,calc(100svh - var(--demo-h) - 32rem),460px)}
+  .c09{--rib-h:34px;--nav-h:44px;--mh-h:clamp(84px,15svh,170px);--mh-f:clamp(2.4rem,min(7vw,9.5svh),7.2rem);--sm-f:clamp(.9rem,2.1svh,1.2rem);--sm-m:clamp(.15rem,.8svh,.6rem)}
+  .c09 .ribbon{height:var(--rib-h);padding:0;align-items:center}
+  .c09 .masthead{box-sizing:border-box;height:var(--mh-h);padding:max(0px,calc((var(--mh-h) - .9 * var(--mh-f) - 1.2 * var(--sm-f) - var(--sm-m)) / 2)) 0 0;font-size:var(--mh-f)}
+  .c09 .masthead small{margin-top:var(--sm-m);font-size:var(--sm-f);line-height:1.2}
+  .c09 .navrow{height:var(--nav-h)}
+  .c09 .nav{padding:clamp(.45rem,1svh,.7rem) 0}
+  .c09 .front{height:calc(100svh - var(--demo-h) - var(--rib-h) - var(--mh-h) - var(--nav-h));padding-top:clamp(.8rem,2.2svh,2.2rem);padding-bottom:clamp(.8rem,2.2svh,2.2rem)}
+  .c09 .front>*{min-height:0}
+  /* Cover story: headline on top, photo beside the story text */
+  .c09 .lead{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr);column-gap:clamp(1rem,1.6vw,1.6rem)}
+  .c09 .lead>.kicker,.c09 .lead h1,.c09 .deck{grid-column:1/-1}
+  .c09 .lead h1{font-size:clamp(2rem,min(5vw,7.5svh),5.4rem)}
+  .c09 .deck{margin:clamp(.3rem,1.2svh,1rem) 0 clamp(.5rem,1.8svh,1.4rem);font-size:clamp(1rem,2.6svh,1.45rem)}
+  .c09 .lead figure{grid-column:1;grid-row:4/6;display:flex;flex-direction:column;min-height:0}
+  .c09 .lead figure a{aspect-ratio:auto;flex:1;min-height:0}
   .c09 .lead figure img{height:100%}
-  .c09 .brief a:first-child{aspect-ratio:auto;height:clamp(120px,22svh,223px)}
-  .c09 .col-index li a{min-height:0;padding:clamp(.3rem,1svh,.55rem) 0}
+  .c09 .byline{grid-column:2;grid-row:4;margin:0 0 clamp(.4rem,1.2svh,1rem)}
+  .c09 .cols2{grid-column:2;grid-row:5;columns:auto}
+  .c09 .cols2 p{font-size:clamp(.85rem,2.25svh,1.05rem);line-height:1.5;margin-bottom:clamp(.4rem,1.2svh,1rem)}
+  /* Side stories: photos shrink to share the height */
+  .c09 .col-side{display:flex;flex-direction:column}
+  .c09 .brief{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+  .c09 .brief>*{flex:none}
+  .c09 .brief a:first-child{aspect-ratio:auto;flex:1 1 0;min-height:0;height:auto;margin-bottom:clamp(.4rem,1.2svh,.8rem)}
+  .c09 .brief+.brief{margin-top:clamp(.6rem,1.8svh,1.5rem);padding-top:clamp(.6rem,1.8svh,1.5rem)}
+  .c09 .brief h2{font-size:clamp(1.15rem,3svh,1.7rem);margin-bottom:.25rem}
+  .c09 .brief p:not(.kicker){font-size:clamp(.85rem,2.2svh,1rem);margin-bottom:.25rem}
+  /* Index column */
+  .c09 .col-index ol{margin-bottom:clamp(.5rem,1.5svh,2rem)}
+  .c09 .col-index h2.label{padding-bottom:clamp(.25rem,.8svh,.5rem)}
+  .c09 .col-index li a{min-height:0;padding:clamp(.05rem,.4svh,.55rem) 0;font-size:clamp(.85rem,2.2svh,1.08rem);line-height:clamp(1.05rem,3.1svh,1.6rem)}
+  .c09 .glance{padding:clamp(.4rem,1.2svh,1rem) clamp(.5rem,1.4svh,1rem)}
+  .c09 .glance dl{grid-template-columns:1fr 1fr;gap:clamp(.3rem,1svh,.6rem) .8rem}
+  .c09 .glance div{flex-direction:column;justify-content:flex-start;gap:0;padding-bottom:clamp(.15rem,.6svh,.4rem)}
+  .c09 .glance dt{font-size:.68rem}
+  .c09 .glance dd{text-align:left;font-size:clamp(.85rem,2.2svh,1rem);line-height:1.25}
+}
+/* Very short desktop screens: drop the small extras so the photos keep some height */
+@media (min-width:1021px) and (max-height:640px){
+  .c09 .brief p:not(.kicker){display:none}
+  .c09 .glance h2.label{display:none}
 }
