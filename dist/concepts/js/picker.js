@@ -10,7 +10,8 @@ if (viewer) {
   let current = 0;
 
   // "#03-konkan-courtyard" in the address keeps the chosen design on refresh and when the link is shared.
-  const slug = (design) => design.file.replace(/\.html$/, '');
+  // The main website lives one folder up ("../index.html"), so the folder part is dropped: "#index".
+  const slug = (design) => design.file.replace(/^.*\//, '').replace(/\.html$/, '');
   const fromHash = designs.findIndex((design) => '#' + slug(design) === location.hash);
 
   function show(index, { load = true, announce = true } = {}) {

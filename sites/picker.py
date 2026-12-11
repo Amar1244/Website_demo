@@ -6,6 +6,7 @@ FONTS = "family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9.
 
 # Concept number -> (thumbnail photo for the design switcher, colour words, one-line idea).
 CARDS = {
+    0: ("f1", "Forest green · cream · brass", "The full main website, built from Coconut Grove, as it is live today."),
     1: ("f3", "Forest green · cream · brass", "Calm botanical luxury: a full-screen hero, zig-zag stays and a printed menu card."),
     2: ("g014", "Teal · sand · coral", "Breezy and coastal: swipeable stay cards and a menu you browse by category."),
     3: ("g023", "Terracotta · turmeric · cream", "Warm Konkan heritage: arches, a thali-style menu and a masonry photo wall."),
