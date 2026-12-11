@@ -3,7 +3,6 @@ const viewer = document.querySelector('[data-viewer]');
 if (viewer) {
   const designs = Array.from(viewer.querySelectorAll('[data-design]')).map((button) => button.dataset);
   const frame = viewer.querySelector('[data-view]');
-  const dots = Array.from(viewer.querySelectorAll('[data-go]'));
   const listButtons = Array.from(viewer.querySelectorAll('[data-design]'));
   const all = viewer.querySelector('[data-all]');
   const total = designs.length;
@@ -24,10 +23,7 @@ if (viewer) {
     frame.title = 'Website design: ' + design.name;
     viewer.querySelector('[data-num]').firstChild.textContent = String(current + 1).padStart(2, '0');
     text('[data-now-name]', design.name);
-    text('[data-now-colours]', design.colours);
-    text('[data-now-idea]', design.idea);
     viewer.querySelector('[data-open]').href = design.file;
-    dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
     listButtons.forEach((button, i) => button.setAttribute('aria-current', String(i === current)));
     document.title = `${design.name} · Village 9 Alibag design concepts`;
     history.replaceState(null, '', '#' + slug(design));
@@ -36,7 +32,6 @@ if (viewer) {
 
   viewer.querySelector('[data-prev]').addEventListener('click', () => show(current - 1));
   viewer.querySelector('[data-next]').addEventListener('click', () => show(current + 1));
-  dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
   listButtons.forEach((button, i) => button.addEventListener('click', () => { all.open = false; show(i); }));
 
   // Arrow keys work while the bar has focus (keys pressed inside the website stay with the website).

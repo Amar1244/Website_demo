@@ -215,3 +215,28 @@
   .c06 .enquire{border-radius:32px 32px 0 0}
   .c06 .produce a{width:70px;height:70px}
 }
+
+/* Readability + hover pass */
+.c06{--leaf:#278459;--coral-ink:#b5563f}
+.c06 .nav .nav-cta,.c06 .s3,.c06 .t1,.c06 .group-card,.c06 .n{color:var(--navy)}
+.c06 #acts-title span{color:var(--coral-ink)}
+@media (hover:hover){
+  .c06 .dish-card,.c06 .pick,.c06 .tiles li,.c06 .steps li,.c06 .produce li,.c06 .chat li,.c06 .album button{transition:translate .25s ease,box-shadow .25s ease}
+  .c06 .dish-card:hover{translate:-4px -4px;box-shadow:10px 10px 0 var(--sun)}
+  .c06 .tiles li:hover,.c06 .steps li:hover{translate:-3px -3px;box-shadow:8px 8px 0 var(--navy)}
+  .c06 .dish-card li{transition:background-color .2s,translate .2s}
+  .c06 .dish-card li:hover{background-color:var(--sun);translate:3px 0}
+  .c06 .pick:hover{translate:-3px -3px;box-shadow:9px 9px 0 var(--navy)}
+  .c06 .produce li:hover,.c06 .chat li:hover{translate:0 -3px}
+  .c06 .album button:hover{translate:0 -4px}
+}
+
+/* First screen fits any desktop height */
+@media (min-width:1021px){
+  .c06{--fs:calc(100svh - var(--demo-h) - 81px)}
+  .c06 .hero{min-height:var(--fs);padding-block:clamp(1rem,4svh,5rem) clamp(1.2rem,5svh,6rem)}
+  .c06 h1{font-size:clamp(2.6rem,min(8vw,12svh),6.6rem)}
+  .c06 .hero-copy{gap:clamp(.6rem,2svh,1.3rem)}
+  .c06 .hello{margin-bottom:0}
+  .c06 .hero-art{width:min(100%,calc((var(--fs) - 5rem) / .95));justify-self:center}
+}

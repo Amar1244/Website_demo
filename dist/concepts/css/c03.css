@@ -212,3 +212,28 @@
   .c03 .enq-card{border-radius:140px 140px 10px 10px;box-shadow:6px 6px 0 var(--laterite)}
   .c03 .map{min-height:300px}
 }
+
+/* Readability + hover pass */
+.c03{--terra-ink:#9e4924}
+.c03 .sec-head .eyebrow:not(.amen .eyebrow){color:var(--terra-ink)}
+.c03 #thali-veg h3{color:var(--laterite)}
+.c03 .groups{background-color:var(--terra-ink)}
+.c03 .groups .eyebrow{color:#ffe2a6}
+@media (hover:hover){
+  .c03 .stay,.c03 .katori,.c03 .amen-grid li,.c03 .produce li,.c03 .route li,.c03 .faq-item{transition:translate .3s ease,box-shadow .3s ease,border-color .3s ease}
+  .c03 .stay:hover{translate:0 -6px;box-shadow:0 26px 50px -30px #5a2416aa;border-color:var(--terra)}
+  .c03 .katori:hover{translate:0 -5px;border-color:var(--turmeric);box-shadow:0 22px 40px -24px #5a2416aa}
+  .c03 .amen-grid li:hover,.c03 .produce li:hover,.c03 .route li:hover{translate:0 -4px}
+  .c03 .katori li{transition:color .2s}
+  .c03 .katori li:hover{color:var(--terra-ink)}
+  .c03 .faq-item:hover{box-shadow:0 14px 30px -22px #5a2416aa}
+}
+
+/* First screen fits any desktop height */
+@media (min-width:1021px){
+  .c03{--fs:calc(100svh - var(--demo-h) - 177px)}
+  .c03 .hero{min-height:var(--fs);padding-block:clamp(1.2rem,4svh,5.5rem)}
+  .c03 h1{font-size:clamp(2.6rem,min(7vw,11svh),6rem)}
+  .c03 .hero-copy{gap:clamp(.6rem,2svh,1.3rem)}
+  .c03 .collage{width:min(100%,calc((var(--fs) - 4rem) / 1.02));justify-self:center}
+}

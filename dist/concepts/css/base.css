@@ -111,3 +111,24 @@ section[id],[id]{scroll-margin-top:84px}
 
 /* Inside the /concepts/ viewer the page's own demo bar and switcher are hidden: the viewer's bar does their job. */
 .in-frame .demo-bar,.in-frame .switcher{display:none!important}
+
+/* First screen: the demo bar (43px) sits above the site on its own page; inside the viewer it is hidden. */
+:root{--demo-h:43px}
+.in-frame{--demo-h:0px}
+
+/* Entrance animation, the same on every concept: header drops in, hero items rise in one after another. */
+@keyframes v9-up{from{opacity:0;translate:0 26px}to{opacity:1;translate:none}}
+@keyframes v9-down{from{opacity:0;translate:0 -18px}to{opacity:1;translate:none}}
+@keyframes v9-zoom{from{opacity:.4;scale:1.08}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:no-preference){
+  [class^="c"]>.hdr,[class^="c"] .hdr:first-of-type{animation:v9-down .7s cubic-bezier(.2,.7,.2,1) backwards}
+  main>:first-child>:not(:has(h1)),main>:first-child>:has(h1)>*{animation:v9-up .8s cubic-bezier(.2,.7,.2,1) backwards}
+  main>:first-child>img:first-child{animation:v9-zoom 1.6s cubic-bezier(.2,.7,.2,1) backwards}
+  main>:first-child:has(>img:first-child){overflow:clip}
+  main>:first-child>:nth-child(1),main>:first-child>:has(h1)>:nth-child(1){animation-delay:.1s}
+  main>:first-child>:nth-child(2),main>:first-child>:has(h1)>:nth-child(2){animation-delay:.22s}
+  main>:first-child>:nth-child(3),main>:first-child>:has(h1)>:nth-child(3){animation-delay:.34s}
+  main>:first-child>:nth-child(4),main>:first-child>:has(h1)>:nth-child(4){animation-delay:.46s}
+  main>:first-child>:nth-child(5),main>:first-child>:has(h1)>:nth-child(5){animation-delay:.58s}
+  main>:first-child>:nth-child(n+6),main>:first-child>:has(h1)>:nth-child(n+6){animation-delay:.7s}
+}

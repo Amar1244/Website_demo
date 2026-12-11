@@ -22,16 +22,13 @@ CARDS = {
 def page(concepts):
     """concepts = [(position, number, name, file_name)] in display order."""
     total = len(concepts)
-    _, first_number, first_name, first_file = concepts[0]
-    _, first_colours, first_idea = CARDS[first_number]
+    _, _, first_name, first_file = concepts[0]
     # Every design is described once, on its button in the "All designs" list; picker.js reads them from there.
     designs = "".join(
         f'<li><button type="button" data-design="{i}" data-file="{file}" data-name="{escape(name, quote=True)}" '
         f'data-colours="{escape(CARDS[number][1], quote=True)}" data-idea="{escape(CARDS[number][2], quote=True)}">'
         f'<span>{position:02}</span><strong>{escape(name)}</strong><small>{CARDS[number][1]}</small></button></li>'
         for i, (position, number, name, file) in enumerate(concepts))
-    dots = "".join(f'<button type="button" data-go="{i}" aria-label="Show design {position}: {escape(name, quote=True)}"></button>'
-                   for i, (position, _, name, _) in enumerate(concepts))
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(first_name)} · Village 9 Alibag design concepts</title>
@@ -42,23 +39,15 @@ def page(concepts):
 <link rel="stylesheet" href="css/picker.css"><script src="js/picker.js" defer></script></head>
 <body class="viewer" data-viewer>
 <header class="bar">
-<div class="row">
-<p class="brand">Village 9<small>Alibag · {total} website design concepts</small></p>
-<div class="tools">
-<details class="all" data-all><summary>All designs</summary><ol class="all-list">{designs}</ol></details>
-<a class="open" href="{first_file}" target="_blank" rel="noopener" aria-label="Open this design in a new tab" data-open><span>Open in new tab</span> <span aria-hidden="true">↗</span></a>
-</div>
-</div>
-<div class="row">
-<p class="now"><span class="num" data-num>01<small> / {total:02}</small></span><span class="what"><strong data-now-name>{escape(first_name)}</strong><small data-now-colours>{first_colours}</small></span></p>
+<p class="now"><span class="tag">Demo</span><span class="num" data-num>01<small>/{total:02}</small></span><strong data-now-name>{escape(first_name)}</strong></p>
+<p class="label"><span class="arrow" aria-hidden="true">↓</span> <span class="more">Website demo</span><span class="short">Demo</span> below · click <b>Next</b> to view the next design</p>
 <nav class="ctrl" aria-label="Choose a design">
-<button class="btn" type="button" data-prev aria-label="Previous design"><span aria-hidden="true">←</span><span class="lbl">Previous</span></button>
-<div class="dots">{dots}</div>
-<button class="btn next" type="button" data-next aria-label="Next design"><span class="lbl">Next</span><span aria-hidden="true">→</span></button>
+<details class="all" data-all><summary>All<span class="more"> designs</span></summary><ol class="all-list">{designs}</ol></details>
+<button class="btn" type="button" data-prev aria-label="Previous design"><span aria-hidden="true">←</span></button>
+<button class="btn next" type="button" data-next aria-label="Next design"><span class="lbl">Next<span class="more"> design</span></span><span aria-hidden="true">→</span></button>
+<a class="open" href="{first_file}" target="_blank" rel="noopener" aria-label="Open this design in a new tab" title="Open in new tab" data-open><span aria-hidden="true">↗</span></a>
 </nav>
-</div>
 </header>
-<p class="hint"><span aria-hidden="true">↓</span> Your website is shown below. Scroll inside it to explore. <span class="idea" data-now-idea>{first_idea}</span></p>
 <p class="status" aria-live="polite" data-status></p>
 <iframe class="view" src="{first_file}" title="Website design: {escape(first_name, quote=True)}" data-view></iframe>
 </body></html>"""

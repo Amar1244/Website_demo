@@ -241,3 +241,26 @@
   .c15 .enq{grid-template-columns:1fr}
   .c15 .ftr{border-radius:26px}
 }
+
+/* Readability + hover pass */
+.c15 .t-step .n{color:#3a114055}
+@media (hover:hover){
+  .c15 .t-step,.c15 .qa,.c15 .cloud li,.c15 .stay>*{transition:translate .3s ease,box-shadow .3s ease}
+  .c15 .t-step:hover{translate:0 -5px;box-shadow:0 22px 40px -26px #3a114088}
+  .c15 .qa:hover{box-shadow:inset 0 0 0 2px var(--kokum)}
+  .c15 .t-step:hover .n{color:var(--kokum)}
+  .c15 .cloud li:hover{translate:0 -3px}
+  .c15 .stay>.t:hover{translate:0 -4px;box-shadow:0 22px 40px -26px #3a114088}
+}
+
+/* First screen fits any desktop height */
+@media (min-width:1021px){
+  .c15{--fs:calc(100svh - var(--demo-h) - 66px)}
+  .c15 .hero{min-height:var(--fs);grid-template-rows:minmax(0,1fr) minmax(0,1fr) clamp(90px,17svh,190px);padding-bottom:clamp(.8rem,2svh,1.4rem)}
+  .c15 .t-a{gap:clamp(.5rem,1.8svh,1.2rem);padding:clamp(1.1rem,3.5svh,2.8rem) clamp(1.5rem,3.5vw,2.8rem)}
+  .c15 .t-a h1{font-size:clamp(2rem,min(5.4vw,7svh),4.6rem)}
+  .c15 .t-a>p:not(.pill){font-size:clamp(.98rem,2.2svh,1.12rem)}
+  .c15 .stat{padding:clamp(.8rem,2.2svh,1.3rem)}
+  .c15 .hero .t>a{position:absolute;inset:0}
+  .c15 .stat strong{font-size:clamp(2rem,min(4.5vw,7svh),3.8rem)}
+}

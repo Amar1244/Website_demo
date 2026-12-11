@@ -217,3 +217,25 @@
   .c11 .map{min-height:300px}
   .c11 .enquire{grid-template-columns:1fr;border-radius:32px 32px 0 0}
 }
+
+/* Readability + hover pass */
+.c11{--turq-ink:#0e817e}
+.c11 .amen-grid span,.c11 .form-submit,.c11 .band{background:var(--turq-ink)}
+.c11 [id^=car-tab] small{color:var(--turq-ink)}
+@media (hover:hover){
+  .c11 .mcard,.c11 .amen-grid li,.c11 .route li,.c11 .faq-item,.c11 .stats li{transition:translate .3s ease,box-shadow .3s ease}
+  .c11 .mcard:hover{translate:0 -6px;box-shadow:0 24px 44px -26px #0e3b4399}
+  .c11 .mcard li{transition:translate .2s}
+  .c11 .mcard li:hover{translate:4px 0}
+  .c11 .amen-grid li:hover,.c11 .route li:hover,.c11 .stats li:hover{translate:0 -4px}
+  .c11 .faq-item:hover{box-shadow:inset 0 0 0 2px var(--turq),0 14px 30px -22px #0e3b4366}
+}
+
+/* First screen fits any desktop height */
+@media (min-width:1021px){
+  .c11{--fs:calc(100svh - var(--demo-h) - 72px)}
+  .c11 .hero{min-height:var(--fs);padding-block:clamp(1.2rem,5svh,6rem)}
+  .c11 h1{font-size:clamp(2.6rem,min(7.6vw,11svh),6.8rem)}
+  .c11 .hero-copy{gap:clamp(.6rem,2svh,1.3rem)}
+  .c11 .hero-art{width:min(100%,calc((var(--fs) - 6rem) * 1.25));justify-self:center}
+}

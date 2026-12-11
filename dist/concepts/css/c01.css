@@ -215,3 +215,31 @@
   .c01 .gallery .grid a:nth-child(7n+1){grid-column:span 2;grid-row:span 1;aspect-ratio:3/2}
   .c01 .map{min-height:300px}
 }
+
+/* Readability + hover pass */
+.c01{--brass-ink:#7a5f36}
+.c01 .sec-head .eyebrow,.c01 .food .eyebrow,.c01 .exp .eyebrow,.c01 .farm .eyebrow,.c01 .visit .eyebrow,.c01 .num,.c01 #exp-title em,.c01 .gal-switch [role=tab] small,.c01 .ftr-brand small{color:var(--brass-ink)}
+.c01 .btn:hover{background:var(--brass-ink);border-color:var(--brass-ink)}
+.c01 .groups .btn{background:var(--bg);border-color:var(--bg);color:var(--deep)}
+.c01 .groups .btn:hover{background:#e8d3ad;border-color:#e8d3ad;color:var(--deep)}
+@media (hover:hover){
+  .c01 .course,.c01 .journey li,.c01 .facts li,.c01 .feats li{transition:translate .3s ease,box-shadow .3s ease,background-color .3s ease,color .3s ease}
+  .c01 .course:hover{translate:0 -6px;background-color:#fffaf0;box-shadow:0 22px 44px -24px #13281e99,inset 0 0 0 2px var(--brass)}
+  .c01 .course li{transition:color .2s}
+  .c01 .course li:hover{color:var(--brass-ink)}
+  .c01 .journey li:hover{translate:0 -3px}
+  .c01 .facts li:hover{background-color:#ffffff14}
+  .c01 .feats li:hover{color:var(--brass-ink)}
+  .c01 .faq-item summary{transition:color .25s,padding-left .25s}
+  .c01 .faq-item summary:hover{color:var(--brass-ink);padding-left:.5rem}
+  .c01 .stay-media{transition:box-shadow .4s ease}
+  .c01 .stay:hover .stay-media{box-shadow:0 30px 60px -30px #13281e99}
+}
+
+/* First screen fits any desktop height */
+@media (min-width:1021px){
+  .c01 .hero{min-height:calc(100svh - var(--demo-h))}
+  .c01 .hero-copy{padding-top:max(6.5rem,15svh);padding-bottom:clamp(2rem,7svh,6rem)}
+  .c01 h1{font-size:clamp(3rem,min(9vw,14svh),7.6rem)}
+  .c01 .hero-copy>p:not(.eyebrow){margin:clamp(.8rem,2.5svh,1.5rem) 0 clamp(1rem,3.5svh,2rem)}
+}

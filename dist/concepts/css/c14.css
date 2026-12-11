@@ -295,3 +295,25 @@
   .c14 .pm-big{right:auto;left:5.5rem;top:1rem;width:96px}
   .c14 .lines{font-size:1.6rem;line-height:2.2rem;background-size:100% 2.2rem}
 }
+
+/* Readability + hover pass */
+.c14 .tg-head span:first-child{color:#b8332c}
+@media (hover:hover){
+  .c14 .pc-back,.c14 .stamps li,.c14 .slip-cat,.c14 .route-line li,.c14 .note-q,.c14 .board{transition:translate .3s ease,scale .3s ease,box-shadow .3s ease}
+  .c14 .pcard:hover .pc-back{translate:0 -6px;box-shadow:0 26px 50px -28px #1b2a5e88}
+  .c14 .stamps li:hover{translate:0 -6px;scale:1.04}
+  .c14 .route-line li:hover{translate:0 -4px}
+  .c14 .note-q:hover{translate:0 -3px;box-shadow:0 16px 30px -22px #1b2a5e88}
+}
+
+/* First screen fits any desktop height */
+@media (min-width:1021px){
+  .c14{--fs:calc(100svh - var(--demo-h) - 77px)}
+  .c14 .hero{min-height:var(--fs);padding-block:clamp(1.2rem,4svh,5rem) clamp(1.6rem,5svh,5rem)}
+  .c14 .big{font-size:clamp(3.4rem,min(11.5vw,17svh),10.5rem)}
+  .c14 .greet{font-size:clamp(1.6rem,min(4vw,6svh),3.2rem)}
+  .c14 .card-front{padding:clamp(1rem,3svh,3rem) clamp(1.5rem,3.5vw,3rem)}
+  .c14 .hero-side{gap:clamp(.7rem,2.2svh,1.5rem)}
+  .c14 .lede{font-size:clamp(1rem,2.4svh,1.15rem)}
+  .c14 .hero-side .polas .pola{width:min(42%,24svh)}
+}

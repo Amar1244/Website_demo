@@ -196,3 +196,27 @@
 }
 .c07 .hero .btn-dark{border-color:var(--cream)}
 .c07 .hero .btn-dark:hover{border-color:var(--chilli)}
+
+/* Readability + hover pass */
+.c07{--chilli:#b53a25}
+.c07 .no{color:#fffa}
+.c07 .board-col h3 span{color:var(--turmeric)}
+.c07 .grill .kick{color:var(--cream)}
+.c07 .enquire .kick{color:var(--char)}
+.c07 [id^=roll-tab] small{color:var(--turmeric)}
+@media (hover:hover){
+  .c07 .recipe,.c07 .pantry li,.c07 .route li,.c07 .qa,.c07 .board-col li{transition:translate .2s ease,box-shadow .2s ease,background-color .2s ease}
+  .c07 .recipe:hover{translate:-4px -4px;box-shadow:12px 12px 0 var(--chilli)}
+  .c07 .pantry li:hover,.c07 .route li:hover{translate:0 -3px}
+  .c07 .qa:hover{translate:0 -3px}
+  .c07 .board-col li:hover{background-color:#ffffff0f}
+}
+
+/* First screen fits any desktop height */
+@media (min-width:1021px){
+  .c07{--fs:calc(100svh - var(--demo-h) - 71px)}
+  .c07 .hero{min-height:var(--fs)}
+  .c07 .hero-plate img{position:absolute;inset:0}
+  .c07 h1{font-size:clamp(2.8rem,min(9vw,11svh),8.4rem)}
+  .c07 .hero-copy{gap:clamp(.6rem,2svh,1.4rem);padding-block:clamp(1.2rem,5svh,5rem)}
+}
