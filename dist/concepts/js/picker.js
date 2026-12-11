@@ -9,10 +9,11 @@ if (viewer) {
   const text = (selector, value) => { viewer.querySelector(selector).textContent = value; };
   let current = 0;
 
-  // "#03-konkan-courtyard" in the address keeps the chosen design on refresh and when the link is shared.
-  // The main website lives one folder up ("../index.html"), so the folder part is dropped: "#index".
-  const slug = (design) => design.file.replace(/^.*\//, '').replace(/\.html$/, '');
-  const fromHash = designs.findIndex((design) => '#' + slug(design) === location.hash);
+  // "#konkan-courtyard" in the address keeps the chosen design on refresh and when the link is shared.
+  const slug = (design) => design.slug;
+  // Links shared before the rename still work: "#03-konkan-courtyard" (old number) and "#index" (main website).
+  const wanted = location.hash.slice(1).replace(/^\d\d-/, '').replace(/^index$/, 'main-website');
+  const fromHash = designs.findIndex((design) => slug(design) === wanted);
 
   function show(index, { load = true, announce = true } = {}) {
     current = (index + total) % total;   // wraps: after the last design comes the first

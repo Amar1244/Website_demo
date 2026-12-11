@@ -7,6 +7,56 @@
       "source": "/",
       "destination": "/concepts/",
       "permanent": false
+    },
+    {
+      "source": "/concepts/01-coconut-grove.html",
+      "destination": "/concepts/coconut-grove.html",
+      "permanent": false
+    },
+    {
+      "source": "/concepts/02-alibag-coast.html",
+      "destination": "/concepts/alibag-coast.html",
+      "permanent": false
+    },
+    {
+      "source": "/concepts/03-konkan-courtyard.html",
+      "destination": "/concepts/konkan-courtyard.html",
+      "permanent": false
+    },
+    {
+      "source": "/concepts/06-family-weekend.html",
+      "destination": "/concepts/family-weekend.html",
+      "permanent": false
+    },
+    {
+      "source": "/concepts/07-the-konkan-table.html",
+      "destination": "/concepts/the-konkan-table.html",
+      "permanent": false
+    },
+    {
+      "source": "/concepts/08-village-9-afterglow.html",
+      "destination": "/concepts/village-9-afterglow.html",
+      "permanent": false
+    },
+    {
+      "source": "/concepts/09-the-alibag-journal.html",
+      "destination": "/concepts/the-alibag-journal.html",
+      "permanent": false
+    },
+    {
+      "source": "/concepts/11-mango-turquoise.html",
+      "destination": "/concepts/mango-turquoise.html",
+      "permanent": false
+    },
+    {
+      "source": "/concepts/14-konkan-postcard.html",
+      "destination": "/concepts/konkan-postcard.html",
+      "permanent": false
+    },
+    {
+      "source": "/concepts/15-kokum-mint.html",
+      "destination": "/concepts/kokum-mint.html",
+      "permanent": false
     }
   ]
 }

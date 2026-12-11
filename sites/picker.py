@@ -1,6 +1,7 @@
 """The client-facing viewer, served at /concepts/ (dist/concepts/index.html): a compact bar with
 Previous / Next on top, and the chosen website itself shown below it in a frame."""
 from html import escape
+import re
 
 FONTS = "family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600"
 
@@ -20,13 +21,18 @@ CARDS = {
 }
 
 
+def url_slug(name):
+    """Name used after # in the viewer address, e.g. "Mango & Turquoise" -> "mango-turquoise"."""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
 def page(concepts):
     """concepts = [(position, number, name, file_name)] in display order."""
     total = len(concepts)
     _, _, first_name, first_file = concepts[0]
     # Every design is described once, on its button in the "All designs" list; picker.js reads them from there.
     designs = "".join(
-        f'<li><button type="button" data-design="{i}" data-file="{file}" data-name="{escape(name, quote=True)}" '
+        f'<li><button type="button" data-design="{i}" data-file="{file}" data-slug="{url_slug(name)}" data-name="{escape(name, quote=True)}" '
         f'data-colours="{escape(CARDS[number][1], quote=True)}" data-idea="{escape(CARDS[number][2], quote=True)}">'
         f'<span>{position:02}</span><strong>{escape(name)}</strong><small>{CARDS[number][1]}</small></button></li>'
         for i, (position, number, name, file) in enumerate(concepts))

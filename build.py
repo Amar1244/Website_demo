@@ -15,7 +15,8 @@ MAIN_SITE = ("Main Website", "../index.html")
 
 
 def slug(number, name):
-    return f"{number:02}-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    # No number in the file name: the order changes, so "08-..." would show a wrong number in the URL.
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
 concepts = [(position, number, *(MAIN_SITE if number == 0 else
