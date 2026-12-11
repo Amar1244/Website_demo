@@ -9,7 +9,7 @@ root = Path(__file__).parent
 dist = root / "dist"
 themes = [line.split("|") for line in (root / "themes.txt").read_text().splitlines()]
 # Concepts shown in the pitch. Numbers stay as in themes.txt so each one keeps its template sites/c<number>.py.
-KEEP = [1, 2, 3, 6, 7, 8, 9, 11, 14, 15]
+KEEP = [1, 8, 2, 3, 6, 7, 9, 11, 14, 15]
 
 
 def slug(number, name):
