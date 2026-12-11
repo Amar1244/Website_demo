@@ -10,7 +10,7 @@ dist = root / "dist"
 themes = [line.split("|") for line in (root / "themes.txt").read_text().splitlines()]
 # Concepts shown in the pitch. Numbers stay as in themes.txt so each one keeps its template sites/c<number>.py.
 # 0 = the main website (dist/index.html, built by site_build.py), shown in the viewer between the designs.
-KEEP = [8, 1, 0, 14, 15, 2, 3, 6, 7, 9, 11]
+KEEP = [8, 1, 0, 14, 15, 2, 3, 6, 7, 21, 11]
 MAIN_SITE = ("Main Website", "../index.html")
 
 

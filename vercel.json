@@ -40,7 +40,7 @@
     },
     {
       "source": "/concepts/09-the-alibag-journal.html",
-      "destination": "/concepts/the-alibag-journal.html",
+      "destination": "/concepts/cinematic-luxury.html",
       "permanent": false
     },
     {
@@ -56,6 +56,11 @@
     {
       "source": "/concepts/15-kokum-mint.html",
       "destination": "/concepts/kokum-mint.html",
+      "permanent": false
+    },
+    {
+      "source": "/concepts/the-alibag-journal.html",
+      "destination": "/concepts/cinematic-luxury.html",
       "permanent": false
     }
   ]

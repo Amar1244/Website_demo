@@ -18,3 +18,4 @@ Papaya & Lavender|#f4edff #342448 #ffb37c #673fa0|Find your kind of stay.|Two bu
 Sunflower & Blue|#fff8ce #142d4d #ffd93f #164787|Bring the whole group.|Plan a family weekend or group getaway with space for games and meals together.|2,3|Enquire,Activities,Stays
 Guava & Jade|#fff0f5 #164436 #ffadc4 #164436|A weekend in full colour.|Make yourself at home at Aatithya, Aarambh or the Deluxe Rooms.|2,4|Stays,Food,Gallery,Enquire
 Monsoon Bright|#f2ffe9 #252443 #baf08f #5730af|Alibag looks good in green.|Explore Village 9’s rooms and outdoor spaces, then plan a weekend of your own.|2,1|Gallery,Activities,Stays,Enquire
+Cinematic Luxury|#101812 #f3efe6 #c8a86a #1b2b20|Beyond the everyday.|A weekend at Village 9 told like a film: scenes, still frames and end credits.|1,4|Stays,Food,Enquire

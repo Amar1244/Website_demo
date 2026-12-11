@@ -17,6 +17,7 @@ CARDS = {
     9: ("g092", "Newsprint · ink · red", "A newspaper front page: listings, kitchen notes and a reservation slip."),
     11: ("g097", "Mango · turquoise · deep teal", "Sunny and farm-fresh: stay panels that open up and colourful menu cards."),
     14: ("f2", "Navy · airmail red · sky blue", "Vintage travel: postcard stays, stamp amenities and an order-slip menu."),
+    21: ("g094", "Night green · gold · ivory", "Cinematic: a full-screen opening shot, scenes, still frames and end credits."),
     15: ("f5", "Plum · kokum · mint", "Modern bento tiles for the stays, the menu and a mosaic photo wall."),
 }
 
