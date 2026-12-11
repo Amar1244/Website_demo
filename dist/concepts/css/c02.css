@@ -169,7 +169,7 @@
 .c02 .ftr nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .c02 .ftr p{opacity:.7;font-size:.9rem}
 .c02 .mbar{background:#fff;color:var(--sea);border-top:1px solid var(--line);box-shadow:0 -10px 30px -15px #08343d55}
-.c02 .mbar a:last-child{color:#fff;background:var(--coral)}
+.c02 .mbar .mb-main{color:#fff;background:var(--coral)}
 
 @media(max-width:1020px){
   .c02 .stay-track{grid-auto-columns:46%}

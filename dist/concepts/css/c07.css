@@ -160,7 +160,7 @@
 .c07 .ftr nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .c07 .ftr>p:last-child{opacity:.6;font-size:.9rem}
 .c07 .mbar{background:var(--char);color:var(--cream);border-top:3px solid var(--turmeric)}
-.c07 .mbar a:last-child{background:var(--turmeric);color:var(--char)}
+.c07 .mbar .mb-main{background:var(--turmeric);color:var(--char)}
 
 @media(max-width:1020px){
   .c07 .board,.c07 .recipes,.c07 .qa-grid{grid-template-columns:1fr 1fr}

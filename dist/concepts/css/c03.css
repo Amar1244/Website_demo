@@ -170,7 +170,7 @@
 .c03 .ftr nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .c03 .ftr-note{opacity:.8;font-size:.9rem}
 .c03 .mbar{background:var(--laterite);color:#f8e6cf;border-top:4px solid var(--turmeric)}
-.c03 .mbar a:last-child{background:var(--terra);color:#fff}
+.c03 .mbar .mb-main{background:var(--terra);color:#fff}
 
 @media(max-width:1020px){
   .c03 .amen-grid{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:1.75rem}

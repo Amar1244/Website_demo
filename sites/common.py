@@ -223,9 +223,9 @@ def dialogs():
 def mobile_bar(cls="mbar", enquire_label="Enquire"):
     """Sticky call / WhatsApp / enquire bar shown on phones only (base.css)."""
     return (f'<nav class="{cls}" aria-label="Quick contact">'
-            f'<a href="tel:{PHONES[0][0]}">{icon("phone")}<span>Call</span></a>'
-            f'<a href="{WHATSAPP}" target="_blank" rel="noopener">{icon("message-circle")}<span>WhatsApp</span></a>'
-            f'<a href="#enquire">{icon("calendar-check")}<span>{enquire_label}</span></a></nav>')
+            f'<a href="tel:{PHONES[0][0]}">{icon("phone", 22)}<span>Call</span></a>'
+            f'<a class="mb-main" href="#enquire">{icon("calendar-check", 24)}<span>{enquire_label}</span></a>'
+            f'<a href="{WHATSAPP}" target="_blank" rel="noopener">{icon("message-circle", 22)}<span>WhatsApp</span></a></nav>')
 
 
 def nav_toggle(label="Menu"):

@@ -144,3 +144,16 @@ section[id],[id]{scroll-margin-top:84px}
   .v9-ch{animation:v9-type 55ms linear backwards}
   .v9-ch.v9-last{animation:v9-type-last 1.8s linear backwards}
 }
+
+/* Phone quick-contact bar as a floating pill: icons only, the enquire button raised in the middle.
+   "body .mbar[aria-label]" is one step more specific than each site's ".cNN .mbar", so the shape wins
+   while the site keeps its own colours. */
+@media(max-width:760px){
+  :root{--mbar-h:84px}
+  body .mbar[aria-label]{inset:auto 14px calc(10px + env(safe-area-inset-bottom));height:60px;padding:0 6px;border:0;border-radius:22px;box-shadow:0 14px 30px -10px #0008,0 2px 6px #0003}
+  .mbar a{position:relative;min-width:44px;margin:7px 4px;border-radius:16px;transition:translate .2s ease}
+  .mbar a>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .mbar a:active{translate:0 1px}
+  body .mbar .mb-main{justify-self:center;align-self:start;width:58px;height:58px;margin:-20px 0 0;border-radius:18px;box-shadow:0 10px 20px -6px #0009}
+  body .mbar .mb-main:active{translate:0 2px}
+}

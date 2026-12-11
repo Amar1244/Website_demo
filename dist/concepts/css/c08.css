@@ -172,7 +172,7 @@
 .c08 .ftr nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .c08 .ftr>p:last-child{color:var(--muted);font-size:.85rem}
 .c08 .mbar{background:#0a0f1df2;backdrop-filter:blur(10px);color:var(--ivory);border-top:1px solid var(--line)}
-.c08 .mbar a:last-child{color:#1a1208;background:linear-gradient(135deg,var(--gold),var(--ember))}
+.c08 .mbar .mb-main{color:#1a1208;background:linear-gradient(135deg,var(--gold),var(--ember))}
 .c08 .sent{background:var(--dusk)}
 
 @media(max-width:1020px){

@@ -173,7 +173,7 @@
 .c01 .ftr nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .c01 .ftr-small{font-size:.85rem;color:var(--muted)}
 .c01 .mbar{background:var(--deep);color:var(--bg);border-top:1px solid var(--brass)}
-.c01 .mbar a:last-child{background:var(--brass);color:#fff}
+.c01 .mbar .mb-main{background:var(--brass);color:#fff}
 
 /* Tablet */
 @media(max-width:1020px){

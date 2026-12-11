@@ -171,8 +171,8 @@
 .c06 .ftr nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.25rem;font-weight:700}
 .c06 .ftr nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .c06 .mbar{background:#fff;color:var(--navy);border-top:3px solid var(--navy)}
-.c06 .mbar a:nth-child(2){background:var(--sun)}
-.c06 .mbar a:last-child{background:var(--cobalt);color:#fff}
+.c06 .mbar a:last-child{background:var(--sun)}
+.c06 .mbar .mb-main{background:var(--cobalt);color:#fff}
 
 @media(max-width:1020px){
   .c06 .tiles,.c06 .album-grid{grid-template-columns:repeat(3,minmax(0,1fr))}

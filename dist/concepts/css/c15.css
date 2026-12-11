@@ -193,7 +193,7 @@
 .c15 .ftr nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .c15 .ftr>p:last-child{opacity:.75;font-size:.9rem}
 .c15 .mbar{background:var(--plum);color:#fff}
-.c15 .mbar a:last-child{background:var(--mint);color:var(--plum)}
+.c15 .mbar .mb-main{background:var(--mint);color:var(--plum)}
 
 @media(max-width:1100px) and (min-width:761px){.c15 .nav a:not(.nav-cta){padding:.55rem .55rem;font-size:.88rem}}
 @media(max-width:1020px){

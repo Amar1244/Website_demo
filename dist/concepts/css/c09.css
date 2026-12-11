@@ -155,7 +155,7 @@
 .c09 .ftr nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .c09 .ftr .ribbon{border-top:1px solid var(--rule);border-bottom:0}
 .c09 .mbar{background:var(--paper);color:var(--ink);border-top:3px double var(--rule);font-family:var(--mono)}
-.c09 .mbar a:last-child{background:var(--red);color:#fff}
+.c09 .mbar .mb-main{background:var(--red);color:#fff}
 
 @media(max-width:1020px){
   .c09 .front{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr)}

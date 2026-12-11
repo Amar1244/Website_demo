@@ -229,7 +229,7 @@
 .c14 .ftr>p:last-child{font-size:.88rem;color:var(--muted)}
 .c14 .ftr>p:last-child a{color:var(--navy)}
 .c14 .mbar{background:var(--navy);color:#fff;border-top:4px solid var(--red)}
-.c14 .mbar a:last-child{background:var(--red)}
+.c14 .mbar .mb-main{background:var(--red)}
 
 @media(max-width:1180px) and (min-width:761px){.c14 .nav a:not(.nav-cta){padding:.55rem .45rem;font-size:.78rem}}
 @media(max-width:1020px){
